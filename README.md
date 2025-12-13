@@ -11,8 +11,6 @@ A fast, performant unofficial YouTube Music desktop application with no update c
 - 📥 **High quality downloads** - 320kbps MP3 via yt-dlp
 - 🎵 **Offline playback** - Downloaded songs play instantly
 - 🎨 **Custom CSS support** - Create your own theme
-- 🔇 **Ad blocking** - YouTube ads are blocked
-- 💾 **Window state persistence** - Remembers size and position
 
 ## 📦 Installation
 
