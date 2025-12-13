@@ -1,71 +1,71 @@
 # YouTube Music Desktop App
 
-Hızlı, performanslı ve güncelleme kontrolü olmayan resmi olmayan YouTube Music masaüstü uygulaması.
+A fast, performant unofficial YouTube Music desktop application with no update checks.
 
 ![YouTube Music](assets/icon.png)
 
-## ✨ Özellikler
+## ✨ Features
 
-- ⚡ **Güncelleme kontrolü yok** - Anında başlangıç
-- 🚀 **Performans optimizasyonları** - V8 ve Chromium optimizasyonları
-- 📥 **Yüksek kalite indirme** - yt-dlp ile 320kbps MP3
-- 🎵 **Offline oynatma** - İndirilen şarkılar anında çalıyor
-- 🎨 **Custom CSS desteği** - Kendi temanızı oluşturun
-- 🔇 **Reklam engelleme** - YouTube reklamları engelleniyor
-- 💾 **Pencere durumu kaydetme** - Son boyut ve konum hatırlanıyor
+- ⚡ **No update checks** - Instant startup
+- 🚀 **Performance optimizations** - V8 and Chromium optimizations
+- 📥 **High quality downloads** - 320kbps MP3 via yt-dlp
+- 🎵 **Offline playback** - Downloaded songs play instantly
+- 🎨 **Custom CSS support** - Create your own theme
+- 🔇 **Ad blocking** - YouTube ads are blocked
+- 💾 **Window state persistence** - Remembers size and position
 
-## 📦 Kurulum
+## 📦 Installation
 
-### Geliştirme için
+### For development
 
 ```bash
-# Bağımlılıkları kur
+# Install dependencies
 npm install
 
-# Uygulamayı başlat
+# Start the app
 npm start
 ```
 
-### Windows için build
+### Build for Windows
 
 ```bash
 npm run build:win
 ```
 
-Kurulum dosyası `dist/` klasöründe oluşturulacak.
+The installer will be created in the `dist/` folder.
 
 ## 🎨 Custom CSS
 
-`custom.css` dosyasını düzenleyerek YouTube Music'in görünümünü özelleştirebilirsiniz.
+Edit the `custom.css` file to customize YouTube Music's appearance.
 
-## ⚙️ Teknolojiler
+## ⚙️ Technologies
 
 - **Electron** 28.x
-- **yt-dlp** - Müzik indirme
-- **sql.js** - Offline veritabanı
-- **electron-store** - Ayar kaydetme
+- **yt-dlp** - Music downloading
+- **sql.js** - Offline database
+- **electron-store** - Settings persistence
 
-## 📁 Proje Yapısı
+## 📁 Project Structure
 
 ```
-├── main.js           # Ana Electron işlemi
-├── preload.js        # Güvenli IPC köprüsü
-├── custom.css        # Özelleştirilebilir CSS
+├── main.js           # Main Electron process
+├── preload.js        # Secure IPC bridge
+├── custom.css        # Customizable CSS
 ├── src/
-│   ├── database.js   # SQLite veritabanı
-│   ├── downloader.js # yt-dlp entegrasyonu
-│   ├── performance.js # Performans optimizasyonları
-│   ├── tray.js       # Sistem tepsisi
+│   ├── database.js   # SQLite database
+│   ├── downloader.js # yt-dlp integration
+│   ├── performance.js # Performance optimizations
+│   ├── tray.js       # System tray
 │   └── offline-player.js
-├── renderer/         # İndirme yöneticisi UI
-├── assets/           # İkonlar
+├── renderer/         # Download manager UI
+├── assets/           # Icons
 └── bin/              # yt-dlp.exe
 ```
 
-## 📝 Lisans
+## 📝 License
 
 MIT
 
-## 👤 Geliştirici
+## 👤 Developer
 
 Burak Taşcı

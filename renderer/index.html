@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 
 <head>
   <meta charset="UTF-8">
@@ -12,7 +12,7 @@
   <!-- This page is used for download manager overlay -->
   <div id="app">
     <header class="header">
-      <h1>📥 İndirme Yöneticisi</h1>
+      <h1>📥 Download Manager</h1>
       <button id="closeBtn" class="close-btn">✕</button>
     </header>
 
@@ -21,54 +21,54 @@
       <section class="stats-section">
         <div class="stat-card">
           <span class="stat-value" id="totalTracks">0</span>
-          <span class="stat-label">Toplam Şarkı</span>
+          <span class="stat-label">Total Tracks</span>
         </div>
         <div class="stat-card">
           <span class="stat-value" id="totalSize">0 MB</span>
-          <span class="stat-label">Toplam Boyut</span>
+          <span class="stat-label">Total Size</span>
         </div>
         <div class="stat-card">
           <span class="stat-value" id="totalPlays">0</span>
-          <span class="stat-label">Toplam Dinleme</span>
+          <span class="stat-label">Total Plays</span>
         </div>
       </section>
 
       <!-- Active Downloads -->
       <section class="downloads-section">
-        <h2>Aktif İndirmeler</h2>
+        <h2>Active Downloads</h2>
         <div id="activeDownloads" class="downloads-list">
-          <p class="empty-message">Şu anda aktif indirme yok</p>
+          <p class="empty-message">No active downloads</p>
         </div>
       </section>
 
       <!-- Downloaded Tracks -->
       <section class="library-section">
-        <h2>İndirilen Şarkılar</h2>
+        <h2>Downloaded Tracks</h2>
         <div class="search-bar">
-          <input type="text" id="searchInput" placeholder="Şarkı ara...">
+          <input type="text" id="searchInput" placeholder="Search tracks...">
         </div>
         <div id="downloadedTracks" class="tracks-list">
-          <p class="empty-message">Henüz indirilmiş şarkı yok</p>
+          <p class="empty-message">No downloaded tracks yet</p>
         </div>
       </section>
     </main>
 
     <!-- Settings Panel -->
     <aside class="settings-panel" id="settingsPanel">
-      <h3>Ayarlar</h3>
+      <h3>Settings</h3>
       <div class="setting-item">
-        <label>İndirme Konumu</label>
+        <label>Download Location</label>
         <div class="setting-value">
           <span id="downloadPath">~/Music/YouTube Music</span>
-          <button id="changePathBtn">Değiştir</button>
+          <button id="changePathBtn">Change</button>
         </div>
       </div>
       <div class="setting-item">
-        <label>İndirme Kalitesi</label>
+        <label>Download Quality</label>
         <select id="downloadQuality">
-          <option value="best">En Yüksek (320kbps)</option>
-          <option value="high">Yüksek (256kbps)</option>
-          <option value="medium">Orta (192kbps)</option>
+          <option value="best">Highest (320kbps)</option>
+          <option value="high">High (256kbps)</option>
+          <option value="medium">Medium (192kbps)</option>
         </select>
       </div>
     </aside>
@@ -116,7 +116,7 @@
       const container = document.getElementById('downloadedTracks');
 
       if (tracks.length === 0) {
-        container.innerHTML = '<p class="empty-message">Henüz indirilmiş şarkı yok</p>';
+        container.innerHTML = '<p class="empty-message">No downloaded tracks yet</p>';
         return;
       }
 
@@ -124,7 +124,7 @@
         <div class="track-item" data-video-id="${track.videoId}">
           <div class="track-info">
             <span class="track-title">${track.title}</span>
-            <span class="track-artist">${track.artist || 'Bilinmeyen Sanatçı'}</span>
+            <span class="track-artist">${track.artist || 'Unknown Artist'}</span>
           </div>
           <div class="track-meta">
             <span class="track-quality">${track.quality || '320kbps'}</span>
@@ -138,7 +138,7 @@
     }
 
     async function deleteTrack(videoId) {
-      if (confirm('Bu şarkıyı silmek istediğinize emin misiniz?')) {
+      if (confirm('Are you sure you want to delete this track?')) {
         await window.ytmAPI.deleteOfflineTrack(videoId);
         loadOfflineTracks();
       }
@@ -149,7 +149,7 @@
       let item = container.querySelector(`[data-video-id="${data.videoId}"]`);
 
       if (!item) {
-        container.innerHTML = container.innerHTML.replace('<p class="empty-message">Şu anda aktif indirme yok</p>', '');
+        container.innerHTML = container.innerHTML.replace('<p class="empty-message">No active downloads</p>', '');
         item = document.createElement('div');
         item.className = 'download-item';
         item.dataset.videoId = data.videoId;
@@ -176,7 +176,7 @@
       if (item) item.remove();
 
       if (container.children.length === 0) {
-        container.innerHTML = '<p class="empty-message">Şu anda aktif indirme yok</p>';
+        container.innerHTML = '<p class="empty-message">No active downloads</p>';
       }
     }
 
@@ -192,7 +192,7 @@
     }
 
     function showError(message) {
-      alert('Hata: ' + message);
+      alert('Error: ' + message);
     }
   </script>
 </body>
