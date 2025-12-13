@@ -1,0 +1,59 @@
+{
+    "name": "youtube-music-desktop",
+    "version": "1.0.0",
+    "description": "High-performance YouTube Music Desktop App - No update checks, fast offline playback",
+    "main": "main.js",
+    "scripts": {
+        "start": "electron .",
+        "dev": "electron . --dev",
+        "build": "electron-builder",
+        "build:win": "electron-builder --win",
+        "test:download": "node tests/download-test.js",
+        "test:db": "node tests/db-test.js"
+    },
+    "author": "Burak Taşcı",
+    "license": "MIT",
+    "devDependencies": {
+        "electron": "^28.1.0",
+        "electron-builder": "^24.9.1",
+        "jimp": "^1.6.0",
+        "png-to-ico": "^3.0.1",
+        "to-ico": "^1.1.5"
+    },
+    "dependencies": {
+        "electron-store": "^8.1.0",
+        "sql.js": "^1.10.0"
+    },
+    "build": {
+        "appId": "com.youtube-music.desktop",
+        "productName": "YouTube Music",
+        "directories": {
+            "output": "dist"
+        },
+        "win": {
+            "target": "nsis",
+            "icon": "assets/icon.ico"
+        },
+        "nsis": {
+            "oneClick": false,
+            "allowToChangeInstallationDirectory": true
+        },
+        "files": [
+            "main.js",
+            "preload.js",
+            "src/**/*",
+            "renderer/**/*",
+            "assets/**/*",
+            "node_modules/**/*"
+        ],
+        "extraResources": [
+            {
+                "from": "bin/",
+                "to": "bin/",
+                "filter": [
+                    "**/*"
+                ]
+            }
+        ]
+    }
+}

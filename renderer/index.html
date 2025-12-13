@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YouTube Music - Downloads Manager</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <!-- This page is used for download manager overlay -->
+  <div id="app">
+    <header class="header">
+      <h1>📥 İndirme Yöneticisi</h1>
+      <button id="closeBtn" class="close-btn">✕</button>
+    </header>
+
+    <main class="main-content">
+      <!-- Stats Section -->
+      <section class="stats-section">
+        <div class="stat-card">
+          <span class="stat-value" id="totalTracks">0</span>
+          <span class="stat-label">Toplam Şarkı</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value" id="totalSize">0 MB</span>
+          <span class="stat-label">Toplam Boyut</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value" id="totalPlays">0</span>
+          <span class="stat-label">Toplam Dinleme</span>
+        </div>
+      </section>
+
+      <!-- Active Downloads -->
+      <section class="downloads-section">
+        <h2>Aktif İndirmeler</h2>
+        <div id="activeDownloads" class="downloads-list">
+          <p class="empty-message">Şu anda aktif indirme yok</p>
+        </div>
+      </section>
+
+      <!-- Downloaded Tracks -->
+      <section class="library-section">
+        <h2>İndirilen Şarkılar</h2>
+        <div class="search-bar">
+          <input type="text" id="searchInput" placeholder="Şarkı ara...">
+        </div>
+        <div id="downloadedTracks" class="tracks-list">
+          <p class="empty-message">Henüz indirilmiş şarkı yok</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Settings Panel -->
+    <aside class="settings-panel" id="settingsPanel">
+      <h3>Ayarlar</h3>
+      <div class="setting-item">
+        <label>İndirme Konumu</label>
+        <div class="setting-value">
+          <span id="downloadPath">~/Music/YouTube Music</span>
+          <button id="changePathBtn">Değiştir</button>
+        </div>
+      </div>
+      <div class="setting-item">
+        <label>İndirme Kalitesi</label>
+        <select id="downloadQuality">
+          <option value="best">En Yüksek (320kbps)</option>
+          <option value="high">Yüksek (256kbps)</option>
+          <option value="medium">Orta (192kbps)</option>
+        </select>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    // Initialize download manager
+    document.addEventListener('DOMContentLoaded', async () => {
+      // Load settings
+      const settings = await window.ytmAPI.getSettings();
+      document.getElementById('downloadPath').textContent = settings.downloadPath || '~/Music/YouTube Music';
+      document.getElementById('downloadQuality').value = settings.downloadQuality || 'best';
+
+      // Load offline tracks
+      loadOfflineTracks();
+
+      // Listen for download events
+      window.ytmAPI.onDownloadProgress((data) => {
+        updateDownloadProgress(data);
+      });
+
+      window.ytmAPI.onDownloadComplete((data) => {
+        removeFromActiveDownloads(data.videoId);
+        loadOfflineTracks();
+      });
+
+      window.ytmAPI.onDownloadError((data) => {
+        showError(data.error);
+        removeFromActiveDownloads(data.videoId);
+      });
+
+      // Search functionality
+      document.getElementById('searchInput').addEventListener('input', (e) => {
+        filterTracks(e.target.value);
+      });
+
+      // Close button
+      document.getElementById('closeBtn').addEventListener('click', () => {
+        window.close();
+      });
+    });
+
+    async function loadOfflineTracks() {
+      const tracks = await window.ytmAPI.getOfflineTracks();
+      const container = document.getElementById('downloadedTracks');
+
+      if (tracks.length === 0) {
+        container.innerHTML = '<p class="empty-message">Henüz indirilmiş şarkı yok</p>';
+        return;
+      }
+
+      container.innerHTML = tracks.map(track => `
+        <div class="track-item" data-video-id="${track.videoId}">
+          <div class="track-info">
+            <span class="track-title">${track.title}</span>
+            <span class="track-artist">${track.artist || 'Bilinmeyen Sanatçı'}</span>
+          </div>
+          <div class="track-meta">
+            <span class="track-quality">${track.quality || '320kbps'}</span>
+            <button class="delete-btn" onclick="deleteTrack('${track.videoId}')">🗑️</button>
+          </div>
+        </div>
+      `).join('');
+
+      // Update stats
+      document.getElementById('totalTracks').textContent = tracks.length;
+    }
+
+    async function deleteTrack(videoId) {
+      if (confirm('Bu şarkıyı silmek istediğinize emin misiniz?')) {
+        await window.ytmAPI.deleteOfflineTrack(videoId);
+        loadOfflineTracks();
+      }
+    }
+
+    function updateDownloadProgress(data) {
+      const container = document.getElementById('activeDownloads');
+      let item = container.querySelector(`[data-video-id="${data.videoId}"]`);
+
+      if (!item) {
+        container.innerHTML = container.innerHTML.replace('<p class="empty-message">Şu anda aktif indirme yok</p>', '');
+        item = document.createElement('div');
+        item.className = 'download-item';
+        item.dataset.videoId = data.videoId;
+        container.appendChild(item);
+      }
+
+      item.innerHTML = `
+        <div class="download-info">
+          <span class="download-title">${data.title}</span>
+          <span class="download-artist">${data.artist}</span>
+        </div>
+        <div class="download-progress">
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: ${data.progress}%"></div>
+          </div>
+          <span class="progress-text">${Math.round(data.progress)}%</span>
+        </div>
+      `;
+    }
+
+    function removeFromActiveDownloads(videoId) {
+      const container = document.getElementById('activeDownloads');
+      const item = container.querySelector(`[data-video-id="${videoId}"]`);
+      if (item) item.remove();
+
+      if (container.children.length === 0) {
+        container.innerHTML = '<p class="empty-message">Şu anda aktif indirme yok</p>';
+      }
+    }
+
+    function filterTracks(query) {
+      const items = document.querySelectorAll('.track-item');
+      const lowerQuery = query.toLowerCase();
+
+      items.forEach(item => {
+        const title = item.querySelector('.track-title').textContent.toLowerCase();
+        const artist = item.querySelector('.track-artist').textContent.toLowerCase();
+        item.style.display = (title.includes(lowerQuery) || artist.includes(lowerQuery)) ? 'flex' : 'none';
+      });
+    }
+
+    function showError(message) {
+      alert('Hata: ' + message);
+    }
+  </script>
+</body>
+
+</html>
