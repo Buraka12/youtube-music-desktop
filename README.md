@@ -1,5 +1,7 @@
 # YouTube Music Desktop App
 
+AI Project
+
 A fast, performant unofficial YouTube Music desktop application with no update checks.
 
 ![YouTube Music](assets/icon.png)
